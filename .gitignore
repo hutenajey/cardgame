@@ -1,0 +1,7 @@
+.codebuddy/
+node_modules/
+.env
+.env.*
+!.env.example
+/0.01
+/3

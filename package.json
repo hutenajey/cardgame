@@ -1,0 +1,11 @@
+{
+  "name": "astral-duel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "原创立体怪兽单人卡牌决斗游戏",
+  "scripts": {
+    "test": "node --test engine.test.js presentation.test.js",
+    "start": "python -m http.server 4173 --bind 127.0.0.1"
+  },
+  "engines": { "node": ">=18" }
+}

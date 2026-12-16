@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102824">
+  <title>星穹决斗 · 星蚀天文台</title><link rel="icon" href="astrolabe.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script><script defer src="camera.js"></script><script defer src="surface.js"></script><script defer src="art.js"></script><script defer src="field.js"></script><script defer src="combat-audio.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="top-inner">
+  <button class="brand" id="title-screen" aria-label="星穹决斗 · 返回标题画面"><img src="astrolabe.svg" alt=""><span><strong>星穹决斗</strong><small>ASTRAL DUEL</small></span></button>
+  <nav aria-label="游戏导航"><button class="nav active" data-nav="arena"><i data-icon="arena"></i>决斗场</button><button class="nav" data-nav="archive"><i data-icon="cards"></i>卡牌图鉴</button><button class="nav" data-nav="rules"><i data-icon="book"></i>游戏规则</button></nav>
+  <div class="top-tools"><span class="online"><b></b> 离线对局</span><button class="iconbtn" id="sound" title="开启音效" aria-label="开启音效" aria-pressed="false"><i data-icon="mute"></i></button><button class="iconbtn" id="pause" title="暂停对局" aria-label="暂停对局"><i data-icon="pause"></i></button></div>
+</div></header>
+<main>
+  <section class="page-title"><div><div class="eyebrow"><span></span> ECLIPSE ATLAS <em>/</em> CHAPTER 01</div><h1>星蚀天文台</h1><p>观测星蚀，唤醒群星之间的古老生灵。</p></div><div class="folio" aria-hidden="true"><b>I</b><span>THE CELESTIAL<br>OBSERVATORY</span></div><button class="outlined" id="new-game"><i data-icon="cards"></i>新决斗</button></section>
+  <div class="gamegrid">
+    <section class="arena-panel panel" aria-label="立体决斗场">
+      <div class="panelbar stagebar"><div class="panelname"><i data-icon="compass"></i><h2>星轨仪场</h2><small>ORRERY FIELD</small></div><div class="stagebar-tools"><span class="mode-pill" id="mode">练习对局</span><button class="camera-toggle" id="camera-toggle" aria-expanded="false" aria-controls="camera-settings"><i data-icon="orbit"></i>镜头</button></div></div>
+      <div id="camera-settings" class="camera-settings" hidden><div class="camera-presets"><button data-cam="duel" title="恢复默认视角">对战</button><button data-cam="overhead">战术俯视</button><button data-cam="low">低机位</button><small>拖动环绕与俯仰 · 滚轮或双指缩放</small></div><div class="camera-sliders"><label>方位<input id="cam-yaw" type="range" min="-180" max="180" step="1" aria-label="镜头方位"><output for="cam-yaw"></output></label><label>俯仰<input id="cam-pitch" type="range" min="12" max="76" step="1" aria-label="镜头俯仰"><output for="cam-pitch"></output></label><label>远近<input id="cam-zoom" type="range" min="75" max="135" step="1" aria-label="镜头缩放"><output for="cam-zoom"></output></label></div></div>
+      <div class="stage" id="stage" tabindex="0" aria-label="战场，自由镜头：拖动旋转与俯仰，滚轮缩放"><canvas id="sky" aria-hidden="true"></canvas><canvas id="weather" aria-hidden="true"></canvas><button type="button" id="field-card" class="field-card" hidden></button><div class="corners" aria-hidden="true"></div><div id="zones"></div><div id="graveyards" aria-label="双方公开墓地"><button type="button" class="grave-marker" data-grave="1">对方墓地</button><button type="button" class="grave-marker" data-grave="0">我方墓地</button></div><div id="fx" aria-hidden="true"></div><div id="hud"></div><div id="turntag"></div><div class="stage-legend"><i data-icon="orbit"></i> 拖动环绕 · 滚轮缩放</div><div class="cinematic-label" id="cinematic-label" aria-hidden="true"></div><div id="field-tip" role="status"></div></div>
+      <div class="commandbar"><div class="phase"><span class="phase-icon" id="phase-icon"></span><div><small id="phase-en">MAIN PHASE</small><strong id="phase-name">主要阶段</strong></div></div><div class="command-buttons"><button class="secondary" id="skip-summon">跳过演出</button><button class="primary" id="battle">进入战斗<i data-icon="arrow"></i></button><button class="secondary" id="end">结束回合<i data-icon="next"></i></button></div></div>
+    </section>
+    <aside class="inspector panel" id="inspector" aria-label="卡片解析"><div class="panelbar"><div class="panelname"><i data-icon="scan"></i><h2>卡片解析</h2></div><small class="micro">SPECIMEN</small></div><div id="detail"></div></aside>
+    <section class="hand-panel panel"><div class="panelbar"><div class="panelname"><i data-icon="cards"></i><h2>我的手牌</h2><span class="count" id="hand-count">05</span></div><small class="hand-help">选择卡片以查看操作</small></div><div class="hand" id="hand" aria-label="手牌"></div></section>
+    <section class="log-panel panel"><div class="panelbar"><div class="panelname"><i data-icon="log"></i><h2>决斗记录</h2></div><button class="textbtn" id="all-log" aria-label="查看全部决斗记录">全部 <i data-icon="chev"></i></button></div><ol id="log" class="log"></ol></section>
+  </div><footer><span>ASTRAL DUEL <b>/</b> ECLIPSE ATLAS</span><span>星蚀天文台 <b>◆</b> 单人决斗</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-shell"><div class="modal-top"><div><small class="eyebrow" id="modal-en"></small><h2 id="modal-title"></h2></div><button class="iconbtn" id="close-modal" aria-label="关闭"><i data-icon="close"></i></button></div><div id="modal-content"></div></div></dialog>
+<noscript>请启用 JavaScript 以进入星穹决斗场。</noscript></body></html>
